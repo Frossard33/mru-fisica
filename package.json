@@ -1,0 +1,10 @@
+{
+  "name": "cinematica-em-movimento",
+  "version": "1.0.0",
+  "description": "Plataforma didática de Cinemática com simulações de MRU e MRUV.",
+  "private": true,
+  "scripts": {
+    "test": "node tests/physics.test.js"
+  },
+  "devDependencies": {}
+}

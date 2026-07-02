@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulador didático de MRUV com aceleração positiva, frenagem e gráficos em tempo real.">
+  <meta property="og:title" content="Simulador MRUV">
+  <meta property="og:description" content="Explore posição, velocidade, aceleração e Torricelli no MRUV.">
+  <meta property="og:type" content="website">
+  <title>Simulador MRUV | Cinemática em Movimento</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="mruv">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Ir para o início">
+      <span class="brand-mark" aria-hidden="true">Δs</span>
+      <span>Cinemática em Movimento</span>
+    </a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="index.html">Início</a>
+      <a href="mru.html">MRU</a>
+      <a class="active" href="mruv.html">MRUV</a>
+    </nav>
+  </header>
+
+  <main class="page-shell simulation-page">
+    <section class="sim-hero">
+      <div>
+        <p class="eyebrow">Movimento Retilíneo Uniformemente Variado</p>
+        <h1>MRUV: aceleração constante muda a velocidade.</h1>
+        <p>
+          Defina posição inicial, velocidade inicial, aceleração e ponto B. A simulação
+          calcula o tempo até o alvo ou mostra quando o carro para antes de chegar.
+        </p>
+      </div>
+      <button class="button projector-button" type="button" data-fullscreen>Modo projetor</button>
+    </section>
+
+    <nav class="quick-nav" aria-label="Atalhos da simulação">
+      <a href="#mruv-controles">Controles</a>
+      <a href="#mruv-trajeto">Trajeto</a>
+      <a href="#mruv-formulas">Fórmulas</a>
+      <a href="#mruv-graficos">Gráficos</a>
+    </nav>
+
+    <section class="sim-layout" id="mruv-controles" aria-label="Controles e resultados do MRUV">
+      <form class="card controls-card" data-sim-form>
+        <div class="card-heading">
+          <span class="section-number">01</span>
+          <div>
+            <h2>Controles</h2>
+            <p>A aceleração pode ser positiva, negativa ou zero.</p>
+          </div>
+        </div>
+
+        <div class="preset-row" aria-label="Cenários prontos">
+          <button type="button" class="chip active" data-preset="mruv" data-s0="0" data-v0="0" data-a="2" data-target="100">Arrancada</button>
+          <button type="button" class="chip" data-preset="mruv" data-s0="0" data-v0="24" data-a="-4" data-target="120">Frenagem</button>
+          <button type="button" class="chip" data-preset="mruv" data-s0="0" data-v0="0" data-a="9.8" data-target="80">Queda livre 1D</button>
+          <button type="button" class="chip" data-preset="mruv" data-s0="0" data-v0="12" data-a="0" data-target="120">a = 0</button>
+          <button type="button" class="chip" data-preset="mruv" data-s0="120" data-v0="-15" data-a="1.5" data-target="0">Retrógrado</button>
+        </div>
+
+        <div class="field-slider">
+          <label for="mruv-s0-number">Posição inicial s0 (m)</label>
+          <div class="number-row">
+            <input id="mruv-s0-number" data-field="s0" data-kind="number" type="number" min="-200" max="300" step="1" inputmode="decimal" value="0">
+            <span>m</span>
+          </div>
+          <input aria-label="Posição inicial em metros" data-field="s0" data-kind="range" type="range" min="-200" max="300" step="1" value="0">
+        </div>
+
+        <div class="field-slider">
+          <label for="mruv-v0-number">Velocidade inicial v0 (m/s)</label>
+          <div class="number-row">
+            <input id="mruv-v0-number" data-field="v0" data-kind="number" type="number" min="-60" max="80" step="0.1" inputmode="decimal" value="0">
+            <span>m/s</span>
+          </div>
+          <input aria-label="Velocidade inicial em metros por segundo" data-field="v0" data-kind="range" type="range" min="-60" max="80" step="0.1" value="0">
+        </div>
+
+        <div class="field-slider">
+          <label for="mruv-a-number">Aceleração a (m/s²)</label>
+          <div class="number-row">
+            <input id="mruv-a-number" data-field="a" data-kind="number" type="number" min="-12" max="12" step="0.1" inputmode="decimal" value="2">
+            <span>m/s²</span>
+          </div>
+          <input aria-label="Aceleração em metros por segundo ao quadrado" data-field="a" data-kind="range" type="range" min="-12" max="12" step="0.1" value="2">
+        </div>
+
+        <div class="field-slider">
+          <label for="mruv-target-number">Posição alvo B (m)</label>
+          <div class="number-row">
+            <input id="mruv-target-number" data-field="target" data-kind="number" type="number" min="-200" max="600" step="1" inputmode="decimal" value="100">
+            <span>m</span>
+          </div>
+          <input aria-label="Posição alvo em metros" data-field="target" data-kind="range" type="range" min="-200" max="600" step="1" value="100">
+        </div>
+
+        <fieldset class="segmented">
+          <legend>Velocidade da simulação</legend>
+          <button type="button" class="segment active" data-speed-factor="1">1x</button>
+          <button type="button" class="segment" data-speed-factor="2">2x</button>
+          <button type="button" class="segment" data-speed-factor="5">5x</button>
+          <button type="button" class="segment" data-speed-factor="10">10x</button>
+        </fieldset>
+
+        <p class="feedback" data-feedback role="alert" aria-live="polite"></p>
+
+        <div class="button-row" aria-label="Botões da simulação">
+          <button class="button primary" type="button" data-action="start">Iniciar</button>
+          <button class="button" type="button" data-action="pause">Pausar</button>
+          <button class="button" type="button" data-action="resume">Continuar</button>
+          <button class="button danger" type="button" data-action="reset">Reiniciar</button>
+        </div>
+      </form>
+
+      <section class="card results-card" aria-labelledby="mruv-results-title">
+        <div class="card-heading">
+          <span class="section-number">02</span>
+          <div>
+            <h2 id="mruv-results-title">Resultados</h2>
+            <p aria-live="polite"><span class="status-badge" data-status>Pronto</span></p>
+          </div>
+        </div>
+
+        <dl class="results-list">
+          <div><dt>Posição atual</dt><dd><span data-output="position">0.0</span> m</dd></div>
+          <div><dt>Velocidade atual</dt><dd><span data-output="velocity">0.0</span> m/s</dd></div>
+          <div><dt>Aceleração</dt><dd><span data-output="acceleration">2.0</span> m/s²</dd></div>
+          <div><dt>Velocidade final</dt><dd><span data-output="finalVelocity">20.0</span> m/s</dd></div>
+          <div><dt>Tempo total</dt><dd><span data-output="totalTime">10.0</span> s</dd></div>
+          <div><dt>Progresso</dt><dd><span data-output="progress">0</span>%</dd></div>
+          <div><dt>Tempo até parar</dt><dd><span data-output="stopTime">—</span></dd></div>
+          <div><dt>Distância até parar</dt><dd><span data-output="stopDistance">—</span></dd></div>
+        </dl>
+
+        <div class="mruv-mode" data-output="motionMode">Aceleração positiva: o carro ganha velocidade.</div>
+      </section>
+    </section>
+
+    <section class="card track-card" id="mruv-trajeto" aria-labelledby="mruv-track-title">
+      <div class="card-heading">
+        <span class="section-number">03</span>
+        <div>
+          <h2 id="mruv-track-title">Trajeto</h2>
+          <p>O carro acelera ou freia conforme o sinal da aceleração.</p>
+        </div>
+      </div>
+      <div class="track">
+        <div class="track-scale">
+          <span>Ponto A • <span data-output="startLabel">0</span> m</span>
+          <span>Ponto B • <span data-output="targetLabel">100</span> m</span>
+        </div>
+        <div class="road-lane" data-lane>
+          <div class="progress-line" data-progress-line></div>
+          <div class="point point-a" aria-hidden="true">A</div>
+          <div class="point point-b" aria-hidden="true">B</div>
+          <svg class="car" data-car viewBox="0 0 180 88" role="img" aria-label="Carro da simulação MRUV">
+            <use href="#car-shape"></use>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="formula-panel card" id="mruv-formulas" aria-labelledby="mruv-formulas-title">
+      <div class="card-heading">
+        <span class="section-number">04</span>
+        <div>
+          <h2 id="mruv-formulas-title">Fórmulas com valores</h2>
+          <p>As três equações fundamentais do MRUV atualizadas em tempo real.</p>
+        </div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula-box">
+          <span>Velocidade</span>
+          <strong>v = v0 + a·t</strong>
+          <small data-output="velocityFormula">v = 0 + 2·0 = 0 m/s</small>
+        </div>
+        <div class="formula-box accent">
+          <span>Posição</span>
+          <strong>s = s0 + v0·t + (a·t²)/2</strong>
+          <small data-output="positionFormula">s = 0 + 0·0 + (2·0²)/2 = 0 m</small>
+        </div>
+        <div class="formula-box warning">
+          <span>Torricelli</span>
+          <strong>v² = v0² + 2·a·Δs</strong>
+          <small data-output="torricelliFormula">0² = 0² + 2·2·0</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="charts-section" id="mruv-graficos" aria-labelledby="mruv-charts-title">
+      <div class="section-head">
+        <p class="eyebrow">Gráficos sincronizados</p>
+        <h2 id="mruv-charts-title">A curva de posição, a reta de velocidade e a aceleração constante.</h2>
+      </div>
+      <div class="charts-grid three">
+        <article class="chart-card">
+          <h3>Posição × tempo</h3>
+          <div class="chart-wrap">
+            <canvas data-chart="mruv-position" aria-label="Gráfico de posição por tempo no MRUV"></canvas>
+            <output class="chart-tooltip" data-tooltip="mruv-position"></output>
+          </div>
+        </article>
+        <article class="chart-card">
+          <h3>Velocidade × tempo</h3>
+          <div class="chart-wrap">
+            <canvas data-chart="mruv-velocity" aria-label="Gráfico de velocidade por tempo no MRUV"></canvas>
+            <output class="chart-tooltip" data-tooltip="mruv-velocity"></output>
+          </div>
+        </article>
+        <article class="chart-card">
+          <h3>Aceleração × tempo</h3>
+          <div class="chart-wrap">
+            <canvas data-chart="mruv-acceleration" aria-label="Gráfico de aceleração por tempo no MRUV"></canvas>
+            <output class="chart-tooltip" data-tooltip="mruv-acceleration"></output>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <svg class="svg-defs" aria-hidden="true">
+    <symbol id="car-shape" viewBox="0 0 180 88">
+      <defs>
+        <linearGradient id="carBodyGradient" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0%" stop-color="#18a0fb"></stop>
+          <stop offset="100%" stop-color="#0d5ea8"></stop>
+        </linearGradient>
+        <linearGradient id="carWindowGradient" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0%" stop-color="#e7f7ff"></stop>
+          <stop offset="100%" stop-color="#8cd7ff"></stop>
+        </linearGradient>
+      </defs>
+      <path class="car-shadow" d="M28 72h124c10 0 18 3 18 7s-8 7-18 7H28c-10 0-18-3-18-7s8-7 18-7z"></path>
+      <path class="car-body" d="M22 52c2-12 12-21 25-22l20-16c6-5 14-8 22-8h31c9 0 18 4 24 11l17 20c8 2 14 9 15 17l2 17H17l5-19z"></path>
+      <path class="car-highlight" d="M32 49c4-8 12-13 22-13h94c7 0 13 4 16 10l2 4H31l1-1z"></path>
+      <path class="car-window" d="M70 17h25v23H43l20-17c2-3 4-5 7-6z"></path>
+      <path class="car-window" d="M102 17h19c5 0 10 2 14 6l14 17h-47V17z"></path>
+      <rect class="car-detail" x="78" y="47" width="18" height="5" rx="2"></rect>
+      <rect class="car-light front" x="158" y="52" width="13" height="8" rx="4"></rect>
+      <rect class="car-light back" x="17" y="53" width="10" height="8" rx="4"></rect>
+      <circle class="wheel tire" cx="52" cy="70" r="17"></circle>
+      <circle class="wheel tire" cx="135" cy="70" r="17"></circle>
+      <circle class="wheel hub" cx="52" cy="70" r="8"></circle>
+      <circle class="wheel hub" cx="135" cy="70" r="8"></circle>
+    </symbol>
+  </svg>
+
+  <footer class="site-footer">
+    Criado por Antônio Carlos / Alexson Oliveira
+  </footer>
+
+  <script src="physics.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

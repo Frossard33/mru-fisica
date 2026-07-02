@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plataforma didática de Cinemática com simulações de MRU e MRUV para aulas de Física.">
+  <meta property="og:title" content="Cinemática em Movimento">
+  <meta property="og:description" content="Simulações interativas de MRU e MRUV com gráficos em tempo real.">
+  <meta property="og:type" content="website">
+  <title>Cinemática em Movimento | MRU e MRUV</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Ir para o início">
+      <span class="brand-mark" aria-hidden="true">Δs</span>
+      <span>Cinemática em Movimento</span>
+    </a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a class="active" href="index.html">Início</a>
+      <a href="mru.html">MRU</a>
+      <a href="mruv.html">MRUV</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="home-hero">
+      <p class="eyebrow">Física • UFF Volta Redonda • pt-BR</p>
+      <h1>Simulações claras para ensinar Cinemática.</h1>
+      <p>
+        Explore Movimento Retilíneo Uniforme e Movimento Retilíneo Uniformemente
+        Variado com animações, gráficos sincronizados e fórmulas substituídas em tempo real.
+      </p>
+    </section>
+
+    <section class="home-grid" aria-label="Simulações disponíveis">
+      <article class="home-card">
+        <div class="home-illustration" aria-hidden="true">
+          <svg viewBox="0 0 220 130">
+            <path class="icon-road" d="M24 92h172"></path>
+            <path class="icon-line" d="M35 72h150"></path>
+            <circle class="icon-dot" cx="44" cy="72" r="7"></circle>
+            <circle class="icon-dot" cx="176" cy="72" r="7"></circle>
+            <path class="icon-car" d="M70 88c2-14 16-24 34-24h22c17 0 31 10 35 24H70z"></path>
+            <circle class="icon-wheel" cx="93" cy="93" r="10"></circle>
+            <circle class="icon-wheel" cx="142" cy="93" r="10"></circle>
+          </svg>
+        </div>
+        <p class="card-kicker">Velocidade constante</p>
+        <h2>MRU</h2>
+        <p>
+          Um carro percorre uma trajetória reta com velocidade constante. A posição cresce
+          linearmente e a aceleração é zero.
+        </p>
+        <div class="formula-preview">v = Δs / Δt</div>
+        <a class="button primary link-button" href="mru.html">Abrir simulação</a>
+      </article>
+
+      <article class="home-card">
+        <div class="home-illustration warning" aria-hidden="true">
+          <svg viewBox="0 0 220 130">
+            <path class="icon-road" d="M24 94h172"></path>
+            <path class="icon-line" d="M44 84c28-42 74-52 132-36"></path>
+            <path class="icon-arrow" d="M164 37l20 14-23 7"></path>
+            <path class="icon-car" d="M64 92c2-15 17-26 36-26h20c18 0 34 11 38 26H64z"></path>
+            <circle class="icon-wheel" cx="89" cy="97" r="10"></circle>
+            <circle class="icon-wheel" cx="137" cy="97" r="10"></circle>
+          </svg>
+        </div>
+        <p class="card-kicker">Aceleração constante</p>
+        <h2>MRUV</h2>
+        <p>
+          Ajuste posição inicial, velocidade inicial, aceleração e alvo para observar
+          aceleração, frenagem e partida do repouso.
+        </p>
+        <div class="formula-preview">s = s0 + v0·t + a·t²/2</div>
+        <a class="button primary link-button" href="mruv.html">Abrir simulação</a>
+      </article>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    Criado por Antônio Carlos / Alexson Oliveira
+  </footer>
+</body>
+</html>

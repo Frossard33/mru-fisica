@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulador didático de Movimento Retilíneo Uniforme com gráficos de posição e velocidade.">
+  <meta property="og:title" content="Simulador MRU">
+  <meta property="og:description" content="Visualize velocidade constante, posição linear e aceleração zero.">
+  <meta property="og:type" content="website">
+  <title>Simulador MRU | Cinemática em Movimento</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="mru">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Ir para o início">
+      <span class="brand-mark" aria-hidden="true">Δs</span>
+      <span>Cinemática em Movimento</span>
+    </a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="index.html">Início</a>
+      <a class="active" href="mru.html">MRU</a>
+      <a href="mruv.html">MRUV</a>
+    </nav>
+  </header>
+
+  <main class="page-shell simulation-page">
+    <section class="sim-hero">
+      <div>
+        <p class="eyebrow">Movimento Retilíneo Uniforme</p>
+        <h1>MRU: velocidade constante do ponto A ao ponto B.</h1>
+        <p>
+          Ajuste distância e velocidade para ver o tempo total, o progresso do carro
+          e os gráficos de posição e velocidade em sincronia.
+        </p>
+      </div>
+      <button class="button projector-button" type="button" data-fullscreen>Modo projetor</button>
+    </section>
+
+    <nav class="quick-nav" aria-label="Atalhos da simulação">
+      <a href="#mru-controles">Controles</a>
+      <a href="#mru-trajeto">Trajeto</a>
+      <a href="#mru-graficos">Gráficos</a>
+    </nav>
+
+    <section class="sim-layout" id="mru-controles" aria-label="Controles e resultados do MRU">
+      <form class="card controls-card" data-sim-form>
+        <div class="card-heading">
+          <span class="section-number">01</span>
+          <div>
+            <h2>Controles</h2>
+            <p>Valores positivos definem a duração do movimento.</p>
+          </div>
+        </div>
+
+        <div class="preset-row" aria-label="Cenários prontos">
+          <button type="button" class="chip" data-preset="mru" data-distance="20" data-speed="1.4">Pedestre</button>
+          <button type="button" class="chip" data-preset="mru" data-distance="80" data-speed="5">Bicicleta</button>
+          <button type="button" class="chip active" data-preset="mru" data-distance="100" data-speed="10">Carro</button>
+          <button type="button" class="chip" data-preset="mru" data-distance="300" data-speed="22">Ônibus</button>
+          <button type="button" class="chip" data-preset="mru" data-distance="800" data-speed="55">Trem</button>
+        </div>
+
+        <div class="field-slider">
+          <label for="mru-distance-number">Distância entre A e B (m)</label>
+          <div class="number-row">
+            <input id="mru-distance-number" data-field="distance" data-kind="number" type="number" min="1" max="1000" step="1" inputmode="decimal" value="100">
+            <span>m</span>
+          </div>
+          <input aria-label="Distância em metros" data-field="distance" data-kind="range" type="range" min="1" max="1000" step="1" value="100">
+        </div>
+
+        <div class="field-slider">
+          <label for="mru-speed-number">Velocidade (m/s)</label>
+          <div class="number-row">
+            <input id="mru-speed-number" data-field="speed" data-kind="number" type="number" min="1" max="120" step="0.1" inputmode="decimal" value="10">
+            <span>m/s</span>
+          </div>
+          <input aria-label="Velocidade em metros por segundo" data-field="speed" data-kind="range" type="range" min="1" max="120" step="0.1" value="10">
+        </div>
+
+        <fieldset class="segmented">
+          <legend>Velocidade da simulação</legend>
+          <button type="button" class="segment active" data-speed-factor="1">1x</button>
+          <button type="button" class="segment" data-speed-factor="2">2x</button>
+          <button type="button" class="segment" data-speed-factor="5">5x</button>
+          <button type="button" class="segment" data-speed-factor="10">10x</button>
+        </fieldset>
+
+        <p class="feedback" data-feedback role="alert" aria-live="polite"></p>
+
+        <div class="button-row" aria-label="Botões da simulação">
+          <button class="button primary" type="button" data-action="start">Iniciar</button>
+          <button class="button" type="button" data-action="pause">Pausar</button>
+          <button class="button" type="button" data-action="resume">Continuar</button>
+          <button class="button danger" type="button" data-action="reset">Reiniciar</button>
+        </div>
+      </form>
+
+      <section class="card results-card" aria-labelledby="mru-results-title">
+        <div class="card-heading">
+          <span class="section-number">02</span>
+          <div>
+            <h2 id="mru-results-title">Resultados</h2>
+            <p aria-live="polite"><span class="status-badge" data-status>Pronto</span></p>
+          </div>
+        </div>
+
+        <dl class="results-list">
+          <div><dt>Distância</dt><dd><span data-output="distance">100</span> m</dd></div>
+          <div><dt>Velocidade</dt><dd><span data-output="speed">10</span> m/s</dd></div>
+          <div><dt>Tempo total</dt><dd><span data-output="totalTime">10.0</span> s</dd></div>
+          <div><dt>Tempo decorrido</dt><dd><span data-output="elapsedTime">0.0</span> s</dd></div>
+          <div><dt>Progresso</dt><dd><span data-output="progress">0</span>%</dd></div>
+          <div><dt>Aceleração</dt><dd>0 m/s²</dd></div>
+        </dl>
+
+        <div class="formula-stack">
+          <div class="formula-box">
+            <span>Fórmula principal</span>
+            <strong>v = Δs / Δt</strong>
+          </div>
+          <div class="formula-box accent">
+            <span>Substituição</span>
+            <strong data-output="formula">10 = 100 / 10</strong>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="card track-card" id="mru-trajeto" aria-labelledby="mru-track-title">
+      <div class="card-heading">
+        <span class="section-number">03</span>
+        <div>
+          <h2 id="mru-track-title">Trajeto</h2>
+          <p>Movimento horizontal com velocidade constante e chegada ao ponto B.</p>
+        </div>
+      </div>
+      <div class="track">
+        <div class="track-scale">
+          <span>Ponto A • 0 m</span>
+          <span>Ponto B • <span data-output="ruler">100</span> m</span>
+        </div>
+        <div class="road-lane" data-lane>
+          <div class="progress-line" data-progress-line></div>
+          <div class="point point-a" aria-hidden="true">A</div>
+          <div class="point point-b" aria-hidden="true">B</div>
+          <svg class="car" data-car viewBox="0 0 180 88" role="img" aria-label="Carro da simulação">
+            <use href="#car-shape"></use>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="charts-section" id="mru-graficos" aria-labelledby="mru-charts-title">
+      <div class="section-head">
+        <p class="eyebrow">Gráficos sincronizados</p>
+        <h2 id="mru-charts-title">O marcador acompanha a animação em tempo real.</h2>
+      </div>
+      <div class="charts-grid two">
+        <article class="chart-card">
+          <h3>Posição × tempo</h3>
+          <div class="chart-wrap">
+            <canvas data-chart="mru-position" aria-label="Gráfico de posição por tempo no MRU"></canvas>
+            <output class="chart-tooltip" data-tooltip="mru-position"></output>
+          </div>
+        </article>
+        <article class="chart-card">
+          <h3>Velocidade × tempo</h3>
+          <div class="chart-wrap">
+            <canvas data-chart="mru-velocity" aria-label="Gráfico de velocidade por tempo no MRU"></canvas>
+            <output class="chart-tooltip" data-tooltip="mru-velocity"></output>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <svg class="svg-defs" aria-hidden="true">
+    <symbol id="car-shape" viewBox="0 0 180 88">
+      <defs>
+        <linearGradient id="carBodyGradient" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0%" stop-color="#18a0fb"></stop>
+          <stop offset="100%" stop-color="#0d5ea8"></stop>
+        </linearGradient>
+        <linearGradient id="carWindowGradient" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0%" stop-color="#e7f7ff"></stop>
+          <stop offset="100%" stop-color="#8cd7ff"></stop>
+        </linearGradient>
+      </defs>
+      <path class="car-shadow" d="M28 72h124c10 0 18 3 18 7s-8 7-18 7H28c-10 0-18-3-18-7s8-7 18-7z"></path>
+      <path class="car-body" d="M22 52c2-12 12-21 25-22l20-16c6-5 14-8 22-8h31c9 0 18 4 24 11l17 20c8 2 14 9 15 17l2 17H17l5-19z"></path>
+      <path class="car-highlight" d="M32 49c4-8 12-13 22-13h94c7 0 13 4 16 10l2 4H31l1-1z"></path>
+      <path class="car-window" d="M70 17h25v23H43l20-17c2-3 4-5 7-6z"></path>
+      <path class="car-window" d="M102 17h19c5 0 10 2 14 6l14 17h-47V17z"></path>
+      <rect class="car-detail" x="78" y="47" width="18" height="5" rx="2"></rect>
+      <rect class="car-light front" x="158" y="52" width="13" height="8" rx="4"></rect>
+      <rect class="car-light back" x="17" y="53" width="10" height="8" rx="4"></rect>
+      <circle class="wheel tire" cx="52" cy="70" r="17"></circle>
+      <circle class="wheel tire" cx="135" cy="70" r="17"></circle>
+      <circle class="wheel hub" cx="52" cy="70" r="8"></circle>
+      <circle class="wheel hub" cx="135" cy="70" r="8"></circle>
+    </symbol>
+  </svg>
+
+  <footer class="site-footer">
+    Criado por Antônio Carlos / Alexson Oliveira
+  </footer>
+
+  <script src="physics.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
